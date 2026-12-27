@@ -1,20 +1,43 @@
-# Windows native backend contract
+# Windows vXbox/vJoy backend
 
-The GUI is deliberately separated from the Windows implementation. A signed native bridge must create and own both virtual devices. The bridge is responsible for the Windows-specific requirements that Python cannot safely provide by itself:
+The Windows implementation first looks for the legacy vXbox/vGen virtual-bus
+path. When it is installed and running, the first controller is created as a
+virtual Xbox controller. The second controller uses the separately installed
+vJoy driver. Both interfaces are called through Python's standard `ctypes`
+library; no Python input package or `virtual_frc_windows_bridge` module is
+required.
 
-- Xbox-compatible/XInput behavior, if that compatibility is claimed.
-- A separate generic joystick with exactly 10 buttons and no axes.
-- Driver installation and cleanup.
-- Translation of the state objects into native input reports.
+The vXbox path is real, but it is an older ScpVBus/vXboxInterface project. Its
+published installation notes describe limited testing and Windows 7-era
+installation steps. The program therefore detects it when available and falls
+back to standard vJoy when it is not available. The fallback remains useful
+for FRC because the Driver Station can recognize Windows joysticks.
 
-The Python module `virtual_frc_windows_bridge` is loaded at startup and must provide:
+Install and configure vJoy before running the program. The program searches
+free vJoy devices by their capabilities rather than assuming that Driver
+Station port numbers match vJoy device IDs.
 
-```python
-def initialize() -> None: ...
-def update_xbox(state) -> None: ...
-def update_joystick(state) -> None: ...
-def release_all() -> None: ...
-def close() -> None: ...
-```
+For the preferred vXbox path, install the vXbox/ScpVBus virtual bus and make
+the vXbox interface DLL available to the program. The program will select a
+free vXbox slot automatically.
 
-The bridge should reject initialization if the required signed driver is absent. Do not replace it with a keyboard emulator or ordinary HID device while retaining an XInput compatibility claim.
+The reference project and its release downloads are available at the
+[vXboxInterface repository](https://github.com/shauleiz/vXboxInterface). Its
+published notes identify this as a legacy path: limited testing, Windows
+7-era installation instructions, and possible vJoy cohabitation issues. Use
+the vJoy fallback if the vXbox driver is not suitable for the target Windows
+installation.
+
+Also configure one free vJoy device:
+
+- Generic joystick: exactly 10 buttons, no axes, and no POV hat.
+
+If the vXbox components are not installed, configure two free vJoy devices as
+the fallback:
+
+- Xbox-style fallback: at least six axes and at least 14 buttons. The six axes
+  are X, Y, Z, Rx, Ry, and Rz.
+- Generic joystick: exactly 10 buttons, no axes, and no POV hat.
+
+When vXbox is active, the status indicator identifies the vXbox slot. When the
+fallback is active, it explicitly identifies standard vJoy/DirectInput.

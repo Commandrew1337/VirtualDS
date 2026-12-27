@@ -49,24 +49,34 @@ Install Python 3.10 or newer, then run the same entry file:
 py frc_virtual_controllers.py
 ```
 
-The Python GUI will start on Windows, but real Windows virtual devices require
-the signed native driver bridge described below.
+Install the required Windows virtual-device driver before running the program.
+The program first attempts to use the vXbox/ScpVBus path for the Xbox-style
+controller and uses vJoy for the 10-button joystick. If vXbox is not available,
+it falls back to standard vJoy for both controllers. No additional Python
+package is required.
 
-## Windows native-device status
+## Windows vXbox/vJoy backend
 
-The repository includes a strict Windows backend boundary in `virtual_frc_controllers/backends/windows_vhf.py`, but it does not pretend that a normal HID device is XInput-compatible. Windows requires a signed kernel-mode virtual HID implementation for the claimed profiles. The Python program looks for an optional native module named `virtual_frc_windows_bridge` and reports a clear error when it is not installed.
+For the preferred vXbox path, install the vXbox/ScpVBus virtual bus and make
+the vXbox interface DLL available to the program. The vXbox project is a real
+virtual Xbox-device interface, but its published installation notes describe
+limited testing and Windows 7-era installation steps. The program detects it
+when available and otherwise reports that it is using standard vJoy fallback.
+The reference project and releases are available from the
+[vXboxInterface repository](https://github.com/shauleiz/vXboxInterface).
 
-The native bridge must expose:
+Also configure one free vJoy device before starting the program:
 
-```text
-initialize()
-update_xbox(xbox_state)
-update_joystick(joystick_state)
-release_all()
-close()
-```
+- Generic joystick: exactly 10 buttons, no axes, and no POV hat.
 
-That bridge is intentionally a separate deliverable because it must be developed, signed, installed, and tested as a Windows driver/bridge. ViGEmBus is not used.
+If vXbox is not installed, configure two free vJoy devices:
+
+- Xbox-style fallback: at least six axes and at least 14 buttons.
+- Generic joystick: exactly 10 buttons, no axes, and no POV hat.
+
+The status indicator reports whether the Xbox-style device is using vXbox or
+standard vJoy. Driver Station/WPILib must still be tested on the target
+computer because device mappings and port assignments are machine-specific.
 
 ## GUI-only input behavior
 

@@ -2,7 +2,7 @@
 
 This module deliberately uses only the Python standard library. It does not
 poll physical devices and it does not create keyboard devices. The two uinput
-devices are written only from state changes received from the Qt GUI.
+devices are written only from state changes received from the Tkinter GUI.
 """
 
 from __future__ import annotations
