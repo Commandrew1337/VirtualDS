@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Protocol
 
-from ..controller_model import JoystickState, XboxState
+from controller_model import JoystickState, XboxState
 
 
 @dataclass(frozen=True)

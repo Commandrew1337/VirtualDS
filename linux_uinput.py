@@ -14,8 +14,8 @@ import struct
 import threading
 from typing import Iterable
 
-from ..controller_model import JOYSTICK_BUTTONS, XBOX_BUTTONS, JoystickState, XboxState
-from .base import DeviceStatus
+from controller_model import JOYSTICK_BUTTONS, XBOX_BUTTONS, JoystickState, XboxState
+from base import DeviceStatus
 
 
 EV_SYN = 0x00

@@ -20,7 +20,7 @@ SOURCE_DIR = Path(__file__).resolve().parent
 if str(SOURCE_DIR) not in sys.path:
     sys.path.insert(0, str(SOURCE_DIR))
 
-from virtual_frc_controllers.app import main  # noqa: E402
+from app import main  # noqa: E402
 
 
 if __name__ == "__main__":

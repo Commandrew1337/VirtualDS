@@ -17,8 +17,8 @@ def main() -> int:
         print(f"Import error: {exc}", file=sys.stderr)
         return 2
 
-    from .backends.factory import create_backend
-    from .ui.main_window import MainWindow
+    from factory import create_backend
+    from main_window import MainWindow
 
     try:
         root = tk.Tk()

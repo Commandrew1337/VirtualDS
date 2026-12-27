@@ -5,6 +5,30 @@ This is a Python program with a Tkinter GUI. It creates two independent operatin
 1. `FRC Virtual Xbox Controller` — four axes, two analog triggers, and 14 digital buttons.
 2. `FRC Virtual 10-Button Joystick` — exactly 10 digital buttons, no axes, and no POV hat.
 
+## Project layout
+
+Keep the Python files in one folder. No Python package folders or `__init__.py`
+files are required:
+
+```text
+frc_virtual_controllers.py
+app.py
+controller_model.py
+base.py
+factory.py
+linux_uinput.py
+unsupported.py
+windows_vjoy.py
+windows_vxbox.py
+main_window.py
+widgets.py
+README.md
+WINDOWS_BACKEND.md
+LICENSE
+```
+
+Run `frc_virtual_controllers.py` from this folder.
+
 ## Current backend support
 
 ### Linux

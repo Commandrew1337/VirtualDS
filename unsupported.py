@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from ..controller_model import JoystickState, XboxState
-from .base import DeviceStatus
+from controller_model import JoystickState, XboxState
+from base import DeviceStatus
 
 
 class UnsupportedBackend:

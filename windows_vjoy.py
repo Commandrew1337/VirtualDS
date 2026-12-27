@@ -15,8 +15,8 @@ import os
 from pathlib import Path
 import threading
 
-from ..controller_model import XBOX_BUTTONS, JoystickState, XboxState
-from .base import DeviceStatus
+from controller_model import XBOX_BUTTONS, JoystickState, XboxState
+from base import DeviceStatus
 
 
 HID_USAGE_X = 0x30

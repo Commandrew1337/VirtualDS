@@ -4,24 +4,24 @@ from __future__ import annotations
 
 import platform
 
-from .base import ControllerBackend, DeviceStatus
-from .unsupported import UnsupportedBackend
+from base import ControllerBackend, DeviceStatus
+from unsupported import UnsupportedBackend
 
 
 def create_backend() -> ControllerBackend:
     operating_system = platform.system()
     if operating_system == "Linux":
-        from .linux_uinput import LinuxUInputBackend
+        from linux_uinput import LinuxUInputBackend
 
         return LinuxUInputBackend()
     if operating_system == "Windows":
-        from .windows_vjoy import WindowsVJoyBackend
+        from windows_vjoy import WindowsVJoyBackend
 
         # Prefer the vXbox virtual-bus path when it is installed. If the
         # legacy vXbox components are absent, retain the working standard-vJoy
         # fallback that is commonly used with the FRC Driver Station.
         try:
-            from .windows_vxbox import WindowsVXboxBackend
+            from windows_vxbox import WindowsVXboxBackend
 
             return WindowsVXboxBackend()
         except Exception as vxbox_error:

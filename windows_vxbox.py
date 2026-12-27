@@ -13,9 +13,9 @@ import os
 from pathlib import Path
 import threading
 
-from ..controller_model import XBOX_BUTTONS, JoystickState, XboxState
-from .base import DeviceStatus
-from .windows_vjoy import WindowsVJoyJoystickBackend
+from controller_model import XBOX_BUTTONS, JoystickState, XboxState
+from base import DeviceStatus
+from windows_vjoy import WindowsVJoyJoystickBackend
 
 
 DPAD_UP = 0x01

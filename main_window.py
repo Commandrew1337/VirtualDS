@@ -5,9 +5,9 @@ from __future__ import annotations
 import tkinter as tk
 from dataclasses import dataclass
 
-from ..backends.base import ControllerBackend, DeviceStatus
-from ..controller_model import JoystickState, XboxState, apply_radial_deadzone
-from .widgets import BG, PANEL, TEXT, MomentaryButton, MouseOnlySlider, StickWidget
+from base import ControllerBackend, DeviceStatus
+from controller_model import JoystickState, XboxState, apply_radial_deadzone
+from widgets import BG, PANEL, TEXT, MomentaryButton, MouseOnlySlider, StickWidget
 
 
 @dataclass

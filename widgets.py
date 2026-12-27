@@ -7,6 +7,7 @@ from collections.abc import Callable
 
 
 BG = "#20242b"
+PANEL = "#272d36"
 BUTTON = "#303844"
 BUTTON_ACTIVE = "#1677a8"
 ACCENT = "#53b7e8"
