@@ -42,8 +42,6 @@ class MainWindow:
             text=text,
             bg=PANEL,
             fg="#9cc9ff",
-            activebackground=PANEL,
-            activeforeground="#9cc9ff",
             bd=1,
             relief="groove",
             padx=6,
